@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2280%22%20fill%3D%22%231F2A22%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22320%22%20font-size%3D%22260%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%BE%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20font-size%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%236B8F71%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%3EFARM%3C/text%3E%3C/svg%3E"/>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2280%22%20fill%3D%22%231F2A22%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22320%22%20font-size%3D%22260%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%BE%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22440%22%20font-size%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%236B8F71%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%3EFARM%3C/text%3E%3C/svg%3E"/>
+  <meta name="theme-color" content="#1F2A22"/>
+<meta name="application-name" content="A.BOBI Farm Records"/>
+<meta name="description" content="Offline farm record keeping and historical reports for A.BOBI FARMS NIG.LTD"/>
+  
+  
+  
+  
+
+
+
+
+<title>A.BOBI FARMS NIG.LTD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F2EFE2;color:#2A2620;min-height:100vh}
+#app{max-width:600px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+.header{background:#1F2A22;color:#F2EFE2;padding:14px 16px 10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px #0004}
+.header h1{font-size:18px;font-weight:700;letter-spacing:.3px}
+.header p{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.tabs{display:flex;gap:4px;background:#16201A;border-radius:8px;padding:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;padding:7px 10px;border-radius:6px;border:none;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:#CFC9B4;white-space:nowrap;transition:.15s}
+.tab-btn.active{background:#6B8F71;color:#12190F}
+
+/* CONTENT */
+.content{padding:14px 14px 80px;flex:1}
+
+/* CARDS */
+.card{background:rgba(255,255,255,.7);border:1px solid #E4DEC8;border-radius:12px;padding:14px;margin-bottom:12px}
+.card-title{font-size:17px;font-weight:700;margin-bottom:10px;font-family:Georgia,serif}
+.card-subtitle{font-size:11px;color:#6B6355;margin-bottom:10px}
+
+/* FORM */
+.field{margin-bottom:10px}
+.field label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6B6355;margin-bottom:4px}
+.field input,.field select{width:100%;padding:9px 12px;border:1px solid #D8CFB8;border-radius:6px;background:#FBF8EF;font-size:14px;color:#2A2620;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:none;border-color:#6B8F71;box-shadow:0 0 0 2px #6B8F7130}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* CHIP GRID */
+.chip-group{margin-bottom:8px}
+.chip-group-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;border-radius:6px;border:1px solid #D8CFB8;background:#FBF8EF;font-size:12px;font-weight:600;cursor:pointer;color:#5A5448;transition:.12s}
+.chip.active{border-width:2px}
+
+/* BUTTONS */
+.btn{width:100%;padding:12px;border-radius:8px;border:none;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px;transition:.15s}
+.btn-green{background:#6B8F71;color:#12190F}
+.btn-blue{background:#3C5A73;color:#fff}
+.btn-red{background:#A83E2C;color:#fff}
+.btn:active{opacity:.85;transform:scale(.99)}
+
+/* ENTRIES LIST */
+.entry-item{background:rgba(255,255,255,.7);border:1px solid #E4DEC8;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:7px}
+.entry-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;margin-right:8px}
+.entry-info{flex:1;min-width:0}
+.entry-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.entry-sub{font-size:11px;color:#6B6355;font-family:monospace}
+.del-btn{background:none;border:none;color:#A83E2C;font-size:13px;font-weight:700;cursor:pointer;padding:0 0 0 8px;flex-shrink:0}
+
+/* STOCK TABLE */
+.stock-group-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:2px solid #e0ddd3;margin-bottom:0}
+.stock-table{width:100%;border-collapse:collapse;font-size:13px}
+.stock-table th{text-align:left;padding:7px 12px;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#6B6355;background:#F5F0E4;border-bottom:1px solid #E4DEC8}
+.stock-table td{padding:7px 12px;border-bottom:1px solid #F0EAD8}
+.stock-table tr:nth-child(even) td{background:rgba(255,255,255,.3)}
+.count-input{width:64px;text-align:center;border:1px solid #D8CFB8;border-radius:4px;background:#FBF8EF;padding:4px;font-size:13px;font-weight:700;font-family:monospace}
+.adj-btn{width:28px;height:28px;border-radius:6px;border:none;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.adj-minus{background:#A83E2C22;color:#A83E2C}
+.adj-plus{background:#6B8F7122;color:#6B8F71}
+
+/* SUMMARY TABLE */
+.sum-table{width:100%;border-collapse:collapse;font-size:12px;font-family:monospace}
+.sum-table th{padding:7px 10px;text-align:left;background:#F5F0E4;font-size:10px;text-transform:uppercase;color:#6B6355;border-bottom:1px solid #E4DEC8}
+.sum-table th.r,.sum-table td.r{text-align:right}
+.sum-table td{padding:7px 10px;border-bottom:1px solid #F0EAD8}
+.sum-table tr:nth-child(even) td{background:rgba(255,255,255,.3)}
+.sum-table tfoot td{font-weight:700;border-top:2px solid #3C5A7333;background:#3C5A7308}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:rgba(255,255,255,.7);border:1px solid #E4DEC8;border-radius:10px;padding:10px 8px;text-align:center}
+.kpi-val{font-size:22px;font-weight:700;font-family:monospace}
+.kpi-label{font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#6B6355;margin-top:2px;line-height:1.3}
+.kpi-sub{font-size:10px;font-family:monospace;color:#3A362D;margin-top:2px}
+
+/* SVG CHART */
+.chart-wrap{overflow-x:auto;margin-top:4px}
+
+/* PEN TABLE */
+.pen-table{width:100%;border-collapse:collapse;font-size:11px;font-family:monospace}
+.pen-table th{padding:6px 6px;background:#F5F0E4;text-align:right;font-size:9px;text-transform:uppercase;color:#6B6355;border-bottom:1px solid #E4DEC8}
+.pen-table th:first-child{text-align:left}
+.pen-table td{padding:6px 6px;border-bottom:1px solid #F0EAD8;text-align:right}
+.pen-table td:first-child{text-align:left;font-weight:600}
+
+/* ERROR */
+.err{color:#A83E2C;font-size:12px;margin-top:6px}
+
+/* CONDITION TOGGLE */
+.cond-row{display:flex;gap:8px;margin-top:4px}
+.cond-btn{flex:1;padding:9px;border-radius:8px;border:2px solid #D8CFB8;background:#FBF8EF;font-size:13px;font-weight:600;cursor:pointer;transition:.12s}
+
+/* SECTION HEADER */
+.sec-header{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:2px solid #E4DEC888}
+.sec-header h3{font-size:14px;font-weight:700;font-family:Georgia,serif}
+
+/* EGG TABLE */
+.egg-table{width:100%;border-collapse:collapse;font-size:13px}
+.egg-table th{padding:8px 10px;background:#D4A01720;font-size:10px;text-transform:uppercase;color:#8A6A3C;font-weight:700;border-bottom:1px solid #E4DEC8;text-align:center}
+.egg-table th:first-child{text-align:left}
+.egg-table td{padding:8px 6px;border-bottom:1px solid #F0EAD8;text-align:center}
+.egg-table td:first-child{text-align:left;font-weight:600}
+.egg-table tfoot td{background:#D4A01715;border-top:2px solid #D4A01733;font-weight:700;font-family:monospace}
+.egg-input{width:64px;text-align:center;border:1px solid #D8CFB8;border-radius:4px;background:#FBF8EF;padding:5px 4px;font-size:13px;font-weight:700}
+.egg-total{color:#D4A017;font-weight:700;font-family:monospace}
+
+/* FEED TYPES */
+.feed-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+.feed-btn{padding:9px 10px;border-radius:8px;border:2px solid #D8CFB8;background:#FBF8EF;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.12s}
+
+/* LIVE TOTAL */
+.live-total{display:flex;justify-content:space-between;align-items:center;background:#6B8F7115;border:1px solid #6B8F7133;border-radius:8px;padding:9px 12px;margin-top:8px}
+.live-total span:last-child{font-weight:700;font-size:16px;font-family:monospace}
+
+/* HISTORY */
+.history-item{background:rgba(255,255,255,.7);border:1px solid #E4DEC8;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px}
+.history-main{flex:1;min-width:0}
+.history-name{font-size:13px;font-weight:700;color:#3C5A73;margin-bottom:2px}
+.history-detail{font-size:12px;color:#3A362D}
+.history-meta{font-size:11px;color:#6B6355;font-family:monospace;margin-top:2px}
+.badge{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;display:inline-block;margin-left:6px}
+.badge-healthy{background:#6B8F7120;color:#6B8F71}
+.badge-sick{background:#A83E2C20;color:#A83E2C}
+.empty{font-size:13px;color:#6B6355;padding:8px 0}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="header">
+    <h1>A.BOBI FARMS NIG.LTD</h1>
+    <p>Farm Records</p>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="content" id="content"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+var CRATE = 30;
+var PENS  = ['Pen 1','Pen 2','Pen 3'];
+
+var CATS = [
+  {key:'arrival',   label:'Arrival',       color:'#6B8F71'},
+  {key:'birth',     label:'Birth/Hatch',   color:'#8FA76B'},
+  {key:'mortality', label:'Mortality',     color:'#A83E2C'},
+  {key:'slaughter', label:'Slaughtered',   color:'#7B2D2D'},
+  {key:'culling',   label:'Culling',       color:'#9A5B3A'},
+  {key:'sale',      label:'Sales',         color:'#3C5A73'},
+  {key:'medication',label:'Medication',    color:'#C08A28'},
+  {key:'feed',      label:'Feeding',       color:'#8A6A3C'},
+  {key:'picks',     label:'Egg Collection',color:'#D4A017'},
+];
+var CAT_MAP = {};
+CATS.forEach(function(c){ CAT_MAP[c.key]=c; });
+
+var FEED_TYPES = [
+  {key:'layer_mash',    label:'Layer Mash',    color:'#6B8F71'},
+  {key:'grower_mash',   label:'Grower Mash',   color:'#8FA76B'},
+  {key:'livestock_feed',label:'Livestock Feed', color:'#8A6A3C'},
+  {key:'other_feed',    label:'Other Feed',     color:'#6B6355'},
+];
+
+var CATFISH_PONDS = ['Nursery Pond','Pond 1','Pond 2','Pond 3'];
+
+var ANIMAL_GROUPS = [
+  {group:'Birds', icon:'🐦', color:'#6B8F71', animals:[
+    {key:'layers',      label:'Layers'},
+    {key:'broilers',    label:'Broilers'},
+    {key:'local_fowl',  label:'Local Fowl'},
+    {key:'guinea_fowl', label:'Guinea Fowl'},
+    {key:'turkey',      label:'Turkey'},
+    {key:'goose_m',     label:'Goose (Male)'},
+    {key:'goose_f',     label:'Goose (Female)'},
+    {key:'duck',        label:'Duck'},
+    {key:'ostrich',     label:'Ostrich'},
+    {key:'peacock',     label:'Peacock'},
+    {key:'black_crane', label:'Black Crowned Crane'},
+    {key:'cock',        label:'Cock'},
+    {key:'hen',         label:'Hen'},
+    {key:'brahma_m',    label:'Brahma (Male)'},
+    {key:'brahma_f',    label:'Brahma (Female)'},
+    {key:'noiler',      label:'Noiler'},
+    {key:'dove',        label:'Dove'},
+    {key:'duck_m',      label:'Duck (Male)'},
+    {key:'turkey_m',    label:'Turkey (Male)'},
+    {key:'geese',       label:'Geese'},
+  ]},
+  {group:'Livestock', icon:'🐐', color:'#8A6A3C', animals:[
+    {key:'ram',      label:'Ram'},
+    {key:'sheep',    label:'Sheep (Ewe)'},
+    {key:'she_goat', label:'Doe'},
+    {key:'he_goat',  label:'Buck'},
+    {key:'cattle',   label:'Cattle'},
+    {key:'goat',     label:'Goat'},
+    {key:'goat_kid', label:'Goat Kids'},
+    {key:'sheep_kid',label:'Sheep Kid'},
+  ]},
+  {group:'Aquaculture', icon:'🐟', color:'#3C5A73', animals:[
+    {key:'catfish',  label:'Catfish'},
+  ]},
+  {group:'Others', icon:'🐾', color:'#6B6355', animals:[
+    {key:'dog',    label:'Dog'},
+    {key:'others', label:'Others'},
+  ]},
+];
+var ALL_ANIMALS = [];
+ANIMAL_GROUPS.forEach(function(g){ g.animals.forEach(function(a){ ALL_ANIMALS.push(a); }); });
+
+var INCOME_PRODUCE = [
+  {key:'egg_fresh',   label:'Eggs (Fresh)',  isAnimal:false},
+  {key:'egg_cracked', label:'Cracked Eggs',  isAnimal:false},
+  {key:'manure',      label:'Manure',         isAnimal:false},
+  {key:'empty_sack',  label:'Empty Sacks',   isAnimal:false},
+];
+var INCOME_GROUPS = [
+  {group:'Produce', icon:'🥚', color:'#C08A28',
+   items: INCOME_PRODUCE},
+  {group:'Birds',   icon:'🐦', color:'#6B8F71',
+   items: ANIMAL_GROUPS[0].animals.map(function(a){return {key:a.key,label:a.label,isAnimal:true};})},
+  {group:'Livestock',icon:'🐐',color:'#8A6A3C',
+   items: ANIMAL_GROUPS[1].animals.map(function(a){return {key:a.key,label:a.label,isAnimal:true};})},
+  {group:'Others',  icon:'🐾', color:'#6B6355',
+   items: ANIMAL_GROUPS[2].animals.concat(ANIMAL_GROUPS[3].animals).map(function(a){return {key:a.key,label:a.label,isAnimal:true};})},
+];
+
+var SALE_GROUPS = [
+  {group:'Produce', icon:'🥚', color:'#C08A28',
+   items:[{key:'eggs',label:'Eggs'},{key:'manure',label:'Manure'},{key:'cracked_egg',label:'Cracked Eggs'},{key:'empty_sack',label:'Empty Sacks'}]},
+  {group:'Birds',   icon:'🐦', color:'#6B8F71',
+   items: ANIMAL_GROUPS[0].animals},
+  {group:'Livestock',icon:'🐐',color:'#8A6A3C',
+   items: ANIMAL_GROUPS[1].animals},
+  {group:'Others',  icon:'🐾', color:'#6B6355',
+   items: ANIMAL_GROUPS[2].animals.concat(ANIMAL_GROUPS[3].animals)},
+];
+
+var EMPTY_STOCK = {};
+ALL_ANIMALS.forEach(function(a){ EMPTY_STOCK[a.key]=0; });
+
+// ═══════════════════════════════════════════════
+//  STORAGE
+// ═══════════════════════════════════════════════
+function load(key,def){ try{ var v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){return def;} }
+function save(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+
+// One-time daily record for 28/11/2026 (applied once per device)
+function seedEggs(){
+  var list = load('abobi_entries',[]);
+  if(load('abobi_seed_day_20261128',false)) return list;
+  // remove the earlier egg entry (26/11, crates only) that this record corrects
+  list = list.filter(function(e){
+    return !(e.category==='picks' && e.date==='2026-11-26' && e.totalCrates===70 && e.penData && e.penData['Pen 1'] && e.penData['Pen 1'].pieces===0);
+  });
+  var D='2026-11-28';
+  var rec = [
+    {id:uid(),date:D,category:'picks',animalType:'Eggs',pen:'',feedType:'',quantity:70*30+31,value:0,
+      penData:{'Pen 1':{crates:15,pieces:11},'Pen 2':{crates:13,pieces:8},'Pen 3':{crates:42,pieces:12}},
+      totalCrates:70,note:''},
+    {id:uid(),date:D,category:'mortality',animalType:'Layers',pen:'Pen 1',feedType:'',quantity:2,value:0,note:''},
+    {id:uid(),date:D,category:'mortality',animalType:'Layers',pen:'Pen 2',feedType:'',quantity:1,value:0,note:''},
+    {id:uid(),date:D,category:'sale',animalType:'Eggs',pen:'',feedType:'',quantity:200,value:960000,note:'200 crates @ ₦4,800'}
+  ];
+  rec.reverse().forEach(function(r){ list.unshift(r); });
+  save('abobi_entries',list);
+  save('abobi_seed_day_20261128',true);
+  return list;
+}
+// One-time corrections (applied once per device): drop Local Fowl mortality, price egg sale at 4,800/crate
+function applyFixes(){
+  if(load('abobi_fix_20261128b',false)) return;
+  state.entries = state.entries.filter(function(e){
+    return !(e.category==='mortality' && e.animalType==='Local Fowl' && e.date==='2026-11-28' && e.note==='Female');
+  });
+  state.entries.forEach(function(e){
+    if(e.category==='sale' && e.animalType==='Eggs' && e.date==='2026-11-28' && e.quantity===200){
+      e.value=960000; e.note='200 crates @ \u20a64,800';
+    }
+  });
+  save('abobi_entries',state.entries);
+  state.sales.unshift({id:uid(),date:'2026-11-28',itemKey:'eggs',itemLabel:'Eggs',qty:200,unitPrice:4800,total:960000,note:'200 crates'});
+  save('abobi_sales',state.sales);
+  save('abobi_fix_20261128b',true);
+}
+// One-time income receipt for the 200 crates sold on 28/11/2026 (no buyer name needed)
+function applyFixes2(){
+  if(load('abobi_fix_20261128c',false)) return;
+  state.income.unshift({id:uid(),date:'2026-11-28',customerName:'',itemKey:'egg_fresh',itemLabel:'Eggs (Fresh)',
+    isAnimal:false,animalCondition:'',quantity:200,amountPaid:960000,note:'200 crates @ \u20a64,800'});
+  save('abobi_income',state.income);
+  save('abobi_fix_20261128c',true);
+}
+// One-time population update (applied once per device)
+function seedStock(){
+  var base = load('abobi_stock',{});
+  if(load('abobi_seed_v1',false)) return {};
+  var seed = {he_goat:2,goat_kid:21,goat:66,sheep:16,sheep_kid:4,ram:10,duck:14,duck_m:1,
+    turkey:7,turkey_m:7,geese:18,ostrich:4,cock:14,hen:12,dove:13,brahma_m:1,brahma_f:2,noiler:5};
+  var merged = Object.assign({}, base, seed);
+  save('abobi_stock', merged);
+  save('abobi_seed_v1', true);
+  return seed;
+}
+var state = {
+  entries: seedEggs(),
+  stock:   Object.assign({},EMPTY_STOCK, load('abobi_stock',{}), seedStock()),
+  sales:   load('abobi_sales',[]),
+  sick:    load('abobi_sick',[]),
+  income:  load('abobi_income',[]),
+  expenses: load('abobi_expenses',[]),
+  tab:     'log',
+};
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+function uid(){ return Math.random().toString(36).slice(2,10); }
+function NGN(n){ return '₦'+(Number(n)||0).toLocaleString('en-NG'); }
+function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtDate(iso){
+  if(!iso) return '';
+  var p=iso.split('-');
+  return p[2]+'/'+p[1]+'/'+p[0];
+}
+function startOfWeek(iso){
+  var d=new Date(iso+'T00:00:00');
+  var day=d.getDay();
+  d.setDate(d.getDate()+(day===0?-6:1)-day);
+  return d.toISOString().slice(0,10);
+}
+function addDays(iso,n){
+  var d=new Date(iso+'T00:00:00');
+  d.setDate(d.getDate()+n);
+  return d.toISOString().slice(0,10);
+}
+function addMonths(ym,n){
+  var p=ym.split('-').map(Number);
+  var d=new Date(p[0],p[1]-1+n,1);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+function monthLabel(ym){
+  var p=ym.split('-').map(Number);
+  return new Date(p[0],p[1]-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+}
+function weekOfMonth(iso){ return 'Week '+Math.ceil(Number(iso.slice(8,10))/7); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ═══════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════
+var TABS = [
+  {key:'log',    label:'Log'},
+  {key:'stock',  label:'Animals'},
+  {key:'sales',  label:'Sales'},
+  {key:'sick',   label:'Sick'},
+  {key:'income', label:'Income'},
+  {key:'expenses', label:'Expenses'},
+  {key:'weekly', label:'Weekly'},
+  {key:'monthly',label:'Monthly'},
+  {key:'history', label:'History'},
+];
+
+function renderTabs(){
+  var html='';
+  TABS.forEach(function(t){
+    html+='<button class="tab-btn'+(state.tab===t.key?' active':'')+'" onclick="switchTab(\''+t.key+'\')">'+t.label+'</button>';
+  });
+  document.getElementById('tabs').innerHTML=html;
+}
+
+function switchTab(key){
+  state.tab=key;
+  renderTabs();
+  renderContent();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER ROUTER
+// ═══════════════════════════════════════════════
+function renderContent(){
+  var el=document.getElementById('content');
+  var fn={log:renderLog,stock:renderStock,sales:renderSales,sick:renderSick,income:renderIncome,expenses:renderExpenses,weekly:renderWeekly,monthly:renderMonthly,history:renderHistory};
+  el.innerHTML=fn[state.tab]?fn[state.tab]():'';
+  attachHandlers();
+}
+
+// ═══════════════════════════════════════════════
+//  LOG TAB
+// ═══════════════════════════════════════════════
+var logForm={date:today(),category:'feed',animalType:'',pen:'',feedType:'layer_mash',quantity:'',note:'',catfishPond:'',
+  penPicks:{'Pen 1':{crates:'',pieces:''},'Pen 2':{crates:'',pieces:''},'Pen 3':{crates:'',pieces:''}}};
+var logErr='';
+
+function renderLog(){
+  var isPicks=logForm.category==='picks';
+  var isFeed=logForm.category==='feed';
+  var html='<div class="card"><div class="card-title">Add Activity</div>';
+
+  // Date + Category
+  html+='<div class="row2">';
+  html+='<div class="field"><label>Date</label><input type="date" id="lf_date" value="'+logForm.date+'"/></div>';
+  html+='<div class="field"><label>Category</label><select id="lf_cat">';
+  CATS.forEach(function(c){
+    html+='<option value="'+c.key+'"'+(logForm.category===c.key?' selected':'')+'>'+c.label+'</option>';
+  });
+  html+='</select></div></div>';
+
+  if(isPicks){
+    // Egg Collection per pen
+    html+='<div class="field"><label>🥚 Egg Collection — Crates &amp; Pieces per Pen</label>';
+    html+='<p style="font-size:11px;color:#6B6355;margin-bottom:6px">1 crate = '+CRATE+' eggs</p>';
+    html+='<table class="egg-table"><thead><tr><th>Pen</th><th>Crates</th><th>Pieces</th><th>Total</th></tr></thead><tbody>';
+    var grandCrates=0,grandPieces=0;
+    PENS.forEach(function(p){
+      var cr=Number(logForm.penPicks[p].crates)||0;
+      var pc=Number(logForm.penPicks[p].pieces)||0;
+      var tot=cr*CRATE+pc;
+      grandCrates+=cr; grandPieces+=pc;
+      html+='<tr><td>'+p+'</td>';
+      html+='<td><input class="egg-input" type="number" min="0" placeholder="0" id="lf_cr_'+p.replace(' ','')+ '" value="'+(logForm.penPicks[p].crates||'')+'"/></td>';
+      html+='<td><input class="egg-input" type="number" min="0" placeholder="0" id="lf_pc_'+p.replace(' ','')+ '" value="'+(logForm.penPicks[p].pieces||'')+'"/></td>';
+      html+='<td class="egg-total">'+(tot>0?tot:'—')+'</td></tr>';
+    });
+    var grandTotal=grandCrates*CRATE+grandPieces;
+    html+='</tbody><tfoot><tr><td colspan="2" style="text-align:left">Total</td><td colspan="2">'+
+      (grandTotal>0?grandCrates+' crates + '+grandPieces+' pcs = '+grandTotal+' eggs':'—')+'</td></tr></tfoot></table></div>';
+  } else {
+    // Animal picker
+    html+='<div class="field"><label>Animal / Item Type</label>';
+    ANIMAL_GROUPS.forEach(function(g){
+      html+='<div class="chip-group"><div class="chip-group-label" style="color:'+g.color+'">'+g.icon+' '+g.group+'</div><div class="chips">';
+      g.animals.forEach(function(a){
+        var sel=logForm.animalType===a.label;
+        html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:'+g.color+';background:'+g.color+'20;color:'+g.color+';border-width:2px':'')+'" onclick="setLogAnimal(\''+esc(a.label)+'\')">'+
+          (sel?'✓ ':'')+a.label+'</button>';
+      });
+      html+='</div></div>';
+    });
+    html+='<input type="text" id="lf_animal" placeholder="Or type a custom item…" value="'+esc(logForm.animalType)+'" style="width:100%;padding:8px 12px;border:1px solid #D8CFB8;border-radius:6px;background:#FBF8EF;font-size:13px;margin-top:6px"/></div>';
+
+    // Pen (Layers)
+    html+='<div class="field"><label>Pen (Layers only)</label><select id="lf_pen">';
+    html+='<option value="">— Not pen-specific —</option>';
+    PENS.forEach(function(p){
+      html+='<option value="'+p+'"'+(logForm.pen===p?' selected':'')+'>'+p+'</option>';
+    });
+    html+='</select></div>';
+
+    // Catfish pond selector — shown when Catfish is the selected animal
+    if(logForm.animalType==='Catfish'){
+      html+='<div class="field"><label>🐟 Catfish Pond</label>';
+      html+='<div class="chips" style="margin-top:4px">';
+      CATFISH_PONDS.forEach(function(p){
+        var sel=logForm.catfishPond===p;
+        html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:#3C5A73;background:#3C5A7320;color:#3C5A73;border-width:2px':'')+'" onclick="setCatfishPond(\''+p+'\')">'+
+          (sel?'✓ ':'')+p+'</button>';
+      });
+      html+='</div>';
+      if(logForm.catfishPond) html+='<p style="font-size:12px;color:#3C5A73;font-weight:600;margin-top:4px">Selected: '+logForm.catfishPond+'</p>';
+      html+='</div>';
+    }
+
+    // Feed type
+    if(isFeed){
+      html+='<div class="field"><label>Feed Type</label><div class="feed-grid">';
+      FEED_TYPES.forEach(function(ft){
+        var sel=logForm.feedType===ft.key;
+        html+='<button class="feed-btn" style="'+(sel?'border-color:'+ft.color+';background:'+ft.color+'18;color:'+ft.color:'border-color:#D8CFB8;color:#6B6355')+'" onclick="setFeedType(\''+ft.key+'\')">'+
+          (sel?'✓ ':'')+ft.label+'</button>';
+      });
+      html+='</div></div>';
+    }
+
+    // Quantity
+    html+='<div class="field"><label>Quantity</label><input type="number" id="lf_qty" value="'+esc(logForm.quantity)+'" placeholder="0"/></div>';
+  }
+
+  // Note
+  html+='<div class="field"><label>Note (optional)</label><input type="text" id="lf_note" value="'+esc(logForm.note)+'" placeholder="e.g. Newcastle vaccine, batch 2"/></div>';
+  if(logErr) html+='<p class="err">'+esc(logErr)+'</p>';
+  html+='<button class="btn btn-green" onclick="saveLog()">Save Entry</button></div>';
+
+  // Recent entries
+  html+='<div class="card-title" style="padding:0 2px 8px">Recent Entries</div>';
+  if(!state.entries.length){
+    html+='<p class="empty">Nothing logged yet.</p>';
+  } else {
+    state.entries.slice(0,30).forEach(function(e){
+      var c=CAT_MAP[e.category]||{color:'#999',label:e.category};
+      var title=c.label;
+      var sub='';
+      if(e.category==='picks'&&e.penData){
+        PENS.forEach(function(p){
+          var pd=e.penData[p];
+          if(pd&&(pd.crates||pd.pieces)){
+            sub+=p+': '+pd.crates+' crates + '+pd.pieces+' pcs<br>';
+          }
+        });
+        sub+='Total: '+e.totalCrates+' crates · '+e.quantity+' eggs · '+fmtDate(e.date);
+      } else {
+        if(e.feedType){ var ft=FEED_TYPES.find(function(f){return f.key===e.feedType;}); if(ft) title+=' · '+ft.label; }
+        if(e.animalType) title+=' · '+e.animalType;
+        if(e.catfishPond) title+=' · '+e.catfishPond;
+        if(e.pen) title+=' · '+e.pen;
+        sub=fmtDate(e.date)+' · qty '+e.quantity+(e.note?' · '+e.note:'');
+      }
+      html+='<div class="entry-item"><div class="entry-dot" style="background:'+c.color+'"></div>'+
+        '<div class="entry-info"><div class="entry-title">'+esc(title)+'</div><div class="entry-sub">'+sub+'</div></div>'+
+        '<button class="del-btn" onclick="delEntry(\''+e.id+'\')">✕</button></div>';
+    });
+  }
+  return html;
+}
+
+function setLogAnimal(label){
+  logForm.animalType=label;
+  if(label!=='Catfish') logForm.catfishPond='';
+  renderContent();
+}
+function setFeedType(key){
+  logForm.feedType=key;
+  renderContent();
+}
+function setCatfishPond(p){
+  var anEl=document.getElementById('lf_animal'); if(anEl) logForm.animalType=anEl.value;
+  var d=document.getElementById('lf_date'); if(d) logForm.date=d.value;
+  var c=document.getElementById('lf_cat'); if(c) logForm.category=c.value;
+  var q=document.getElementById('lf_qty'); if(q) logForm.quantity=q.value;
+  var n=document.getElementById('lf_note'); if(n) logForm.note=n.value;
+  var pe=document.getElementById('lf_pen'); if(pe) logForm.pen=pe.value;
+  logForm.catfishPond=p;
+  renderContent();
+}
+
+function saveLog(){
+  logErr='';
+  var d=document.getElementById('lf_date');
+  var cat=document.getElementById('lf_cat');
+  if(d) logForm.date=d.value;
+  if(cat) logForm.category=cat.value;
+  var note=document.getElementById('lf_note');
+  if(note) logForm.note=note.value;
+
+  if(logForm.category==='picks'){
+    // Read pen inputs
+    var hasData=false;
+    PENS.forEach(function(p){
+      var id=p.replace(' ','');
+      var cr=document.getElementById('lf_cr_'+id);
+      var pc=document.getElementById('lf_pc_'+id);
+      var crates=cr?Number(cr.value)||0:0;
+      var pieces=pc?Number(pc.value)||0:0;
+      logForm.penPicks[p]={crates:cr?cr.value:'',pieces:pc?pc.value:''};
+      if(crates>0||pieces>0) hasData=true;
+    });
+    if(!hasData){logErr='Enter at least one pen\'s crates or pieces.';renderContent();return;}
+    var penData={};
+    var totalCrates=0,totalEggs=0;
+    PENS.forEach(function(p){
+      var cr=Number(logForm.penPicks[p].crates)||0;
+      var pc=Number(logForm.penPicks[p].pieces)||0;
+      penData[p]={crates:cr,pieces:pc};
+      totalCrates+=cr; totalEggs+=cr*CRATE+pc;
+    });
+    var entry={id:uid(),date:logForm.date,category:'picks',animalType:'Eggs',pen:'',feedType:'',
+      quantity:totalEggs,value:0,penData:penData,totalCrates:totalCrates,note:logForm.note};
+    state.entries.unshift(entry);
+    save('abobi_entries',state.entries);
+    logForm.penPicks={'Pen 1':{crates:'',pieces:''},'Pen 2':{crates:'',pieces:''},'Pen 3':{crates:'',pieces:''}};
+    logForm.note='';
+    logErr='';
+    renderContent(); return;
+  }
+
+  var animalEl=document.getElementById('lf_animal');
+  if(animalEl) logForm.animalType=animalEl.value;
+  var penEl=document.getElementById('lf_pen');
+  if(penEl) logForm.pen=penEl.value;
+  var qtyEl=document.getElementById('lf_qty');
+  if(qtyEl) logForm.quantity=qtyEl.value;
+
+  if(!logForm.animalType.trim()||!logForm.quantity){
+    logErr='Enter animal/item type and quantity.';renderContent();return;
+  }
+  var entry={id:uid(),date:logForm.date,category:logForm.category,
+    animalType:logForm.animalType.trim(),pen:logForm.pen,
+    catfishPond:logForm.animalType.trim()==='Catfish'?logForm.catfishPond:'',
+    feedType:logForm.category==='feed'?(logForm.feedType||'other_feed'):'',
+    quantity:Number(logForm.quantity),value:(logForm.category==='sale' && /egg/i.test(logForm.animalType))?Number(logForm.quantity)*4800:0,note:logForm.note};
+  state.entries.unshift(entry);
+  save('abobi_entries',state.entries);
+  logForm.quantity=''; logForm.note=''; logForm.catfishPond=''; logErr='';
+  renderContent();
+}
+
+function delEntry(id){
+  state.entries=state.entries.filter(function(e){return e.id!==id;});
+  save('abobi_entries',state.entries);
+  renderContent();
+}
+
+// ═══════════════════════════════════════════════
+//  ANIMALS / STOCK TAB
+// ═══════════════════════════════════════════════
+function renderStock(){
+  var total=Object.values(state.stock).reduce(function(s,n){return s+n;},0);
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">';
+  html+='<div class="card-title" style="margin:0">Animal Register</div>';
+  html+='<div style="background:#1F2A22;color:#F2EFE2;border-radius:8px;padding:6px 12px;font-family:monospace;font-size:16px;font-weight:700">'+total+' <span style="font-size:10px;opacity:.7">total</span></div></div>';
+
+  ANIMAL_GROUPS.forEach(function(g){
+    var groupTotal=g.animals.reduce(function(s,a){return s+(state.stock[a.key]||0);},0);
+    html+='<div class="card" style="padding:0;overflow:hidden">';
+    html+='<div class="stock-group-header" style="background:'+g.color+'22;border-bottom:2px solid '+g.color+'44">';
+    html+='<span style="font-weight:700;color:'+g.color+';font-size:15px">'+g.icon+' '+g.group+'</span>';
+    html+='<span style="font-weight:700;color:'+g.color+';font-family:monospace">'+groupTotal+'</span></div>';
+    html+='<table class="stock-table"><thead><tr><th>Animal</th><th style="text-align:center">Count</th><th style="text-align:center">Adjust</th></tr></thead><tbody>';
+    g.animals.forEach(function(a){
+      var cnt=state.stock[a.key]||0;
+      html+='<tr><td>'+a.label+'</td><td style="text-align:center"><input class="count-input" type="number" min="0" id="si_'+a.key+'" value="'+cnt+'" onchange="setStock(\''+a.key+'\',this.value)"/></td>';
+      html+='<td style="text-align:center"><button class="adj-btn adj-minus" onclick="adjStock(\''+a.key+'\',-1)">−</button> <button class="adj-btn adj-plus" onclick="adjStock(\''+a.key+'\',1)">+</button></td></tr>';
+    });
+    html+='</tbody></table></div>';
+  });
+  html+='<p style="font-size:11px;color:#6B6355;text-align:center;margin-top:4px">Type a number or use + / − to update. Saved automatically.</p>';
+  return html;
+}
+
+function adjStock(key,delta){
+  state.stock[key]=Math.max(0,(state.stock[key]||0)+delta);
+  save('abobi_stock',state.stock);
+  renderContent();
+}
+function setStock(key,val){
+  state.stock[key]=Math.max(0,Number(val)||0);
+  save('abobi_stock',state.stock);
+}
+
+// ═══════════════════════════════════════════════
+//  SALES TAB
+// ═══════════════════════════════════════════════
+var saleForm={date:today(),itemKey:'',itemLabel:'',qty:'',unitPrice:'',note:''};
+var saleErr='';
+
+function renderSales(){
+  var grandTotal=state.sales.reduce(function(s,r){return s+r.total;},0);
+  var html='';
+
+  // Summary by item
+  if(state.sales.length){
+    var map={};
+    state.sales.forEach(function(s){
+      if(!map[s.itemKey]){map[s.itemKey]={label:s.itemLabel,qty:0,total:0};}
+      map[s.itemKey].qty+=s.qty; map[s.itemKey].total+=s.total;
+    });
+    html+='<div class="card" style="padding:0;overflow:hidden">';
+    html+='<div class="sec-header" style="background:#3C5A7311;border-bottom-color:#3C5A7333">';
+    html+='<h3>Sales Summary</h3><span style="font-family:monospace;font-weight:700;color:#3C5A73">'+NGN(grandTotal)+'</span></div>';
+    html+='<table class="sum-table"><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Unit ₦</th><th class="r">Total ₦</th></tr></thead><tbody>';
+    Object.values(map).forEach(function(r){
+      var unit=r.qty>0?NGN(Math.round(r.total/r.qty)):'—';
+      html+='<tr><td>'+esc(r.label)+'</td><td class="r">'+r.qty+'</td><td class="r">'+unit+'</td><td class="r" style="font-weight:700;color:#3C5A73">'+NGN(r.total)+'</td></tr>';
+    });
+    html+='</tbody><tfoot><tr><td colspan="3" style="font-weight:700">Grand Total</td><td class="r" style="color:#3C5A73;font-size:14px">'+NGN(grandTotal)+'</td></tr></tfoot></table></div>';
+  }
+
+  // Form
+  html+='<div class="card"><div class="card-title">Record a Sale</div>';
+  html+='<div class="field"><label>Date</label><input type="date" id="sf_date" value="'+saleForm.date+'"/></div>';
+
+  // Item picker
+  html+='<div class="field"><label>Item Sold</label>';
+  SALE_GROUPS.forEach(function(g){
+    html+='<div class="chip-group"><div class="chip-group-label" style="color:'+g.color+'">'+g.icon+' '+g.group+'</div><div class="chips">';
+    g.items.forEach(function(item){
+      var sel=saleForm.itemKey===item.key;
+      html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:'+g.color+';background:'+g.color+'20;color:'+g.color+';border-width:2px':'')+'" onclick="setSaleItem(\''+item.key+'\',\''+esc(item.label)+'\')">'+
+        (sel?'✓ ':'')+item.label+'</button>';
+    });
+    html+='</div></div>';
+  });
+  if(saleForm.itemKey) html+='<p style="font-size:12px;color:#6B8F71;font-weight:600;margin-top:4px">Selected: '+esc(saleForm.itemLabel)+'</p>';
+  html+='</div>';
+
+  html+='<div class="row2">';
+  html+='<div class="field"><label>Quantity</label><input type="number" id="sf_qty" value="'+esc(saleForm.qty)+'" placeholder="0"/></div>';
+  html+='<div class="field"><label>Unit Price (₦)</label><input type="number" id="sf_price" value="'+esc(saleForm.unitPrice)+'" placeholder="0"/></div>';
+  html+='</div>';
+  if(saleForm.qty&&saleForm.unitPrice){
+    var tot=Number(saleForm.qty)*Number(saleForm.unitPrice);
+    html+='<div class="live-total"><span style="color:#6B6355;font-size:13px">Total</span><span>'+NGN(tot)+'</span></div>';
+  }
+  html+='<div class="field" style="margin-top:8px"><label>Note (optional)</label><input type="text" id="sf_note" value="'+esc(saleForm.note)+'" placeholder="e.g. market, buyer name"/></div>';
+  if(saleErr) html+='<p class="err">'+esc(saleErr)+'</p>';
+  html+='<button class="btn btn-blue" onclick="saveSale()">Save Sale</button></div>';
+
+  // History
+  html+='<div class="card-title" style="padding:0 2px 8px">Sales History</div>';
+  if(!state.sales.length){ html+='<p class="empty">No sales recorded yet.</p>'; }
+  else {
+    state.sales.forEach(function(s){
+      html+='<div class="history-item">';
+      html+='<div class="history-main">';
+      html+='<div class="history-detail">'+esc(s.itemLabel)+' · qty '+s.qty+' @ '+NGN(s.unitPrice)+'</div>';
+      html+='<div class="history-meta">'+fmtDate(s.date)+(s.note?' · '+esc(s.note):'')+' <strong style="color:#3C5A73;margin-left:6px">'+NGN(s.total)+'</strong></div>';
+      html+='</div><button class="del-btn" onclick="delSale(\''+s.id+'\')">✕</button></div>';
+    });
+  }
+  return html;
+}
+
+function setSaleItem(key,label){
+  saleForm.itemKey=key; saleForm.itemLabel=label;
+  var sf_qty=document.getElementById('sf_qty');
+  var sf_p=document.getElementById('sf_price');
+  var sf_n=document.getElementById('sf_note');
+  var sf_d=document.getElementById('sf_date');
+  if(sf_qty) saleForm.qty=sf_qty.value;
+  if(sf_p) saleForm.unitPrice=sf_p.value;
+  if(sf_n) saleForm.note=sf_n.value;
+  if(sf_d) saleForm.date=sf_d.value;
+  if(key==='eggs' && !saleForm.unitPrice) saleForm.unitPrice='4800';
+  renderContent();
+}
+
+function saveSale(){
+  saleErr='';
+  var d=document.getElementById('sf_date');
+  var q=document.getElementById('sf_qty');
+  var p=document.getElementById('sf_price');
+  var n=document.getElementById('sf_note');
+  if(d) saleForm.date=d.value;
+  if(q) saleForm.qty=q.value;
+  if(p) saleForm.unitPrice=p.value;
+  if(n) saleForm.note=n.value;
+  if(!saleForm.itemKey||!saleForm.qty||!saleForm.unitPrice){
+    saleErr='Select an item, enter quantity and unit price.';renderContent();return;
+  }
+  var record={id:uid(),date:saleForm.date,itemKey:saleForm.itemKey,itemLabel:saleForm.itemLabel,
+    qty:Number(saleForm.qty),unitPrice:Number(saleForm.unitPrice),
+    total:Number(saleForm.qty)*Number(saleForm.unitPrice),note:saleForm.note};
+  state.sales.unshift(record);
+  save('abobi_sales',state.sales);
+  saleForm.qty=''; saleForm.unitPrice=''; saleForm.note=''; saleErr='';
+  renderContent();
+}
+function delSale(id){
+  state.sales=state.sales.filter(function(s){return s.id!==id;});
+  save('abobi_sales',state.sales); renderContent();
+}
+
+// ═══════════════════════════════════════════════
+//  SICK ANIMALS TAB
+// ═══════════════════════════════════════════════
+var sickForm={date:today(),animalKey:'',animalLabel:'',customAnimal:'',population:'',sickness:'',treatment:'',note:''};
+var sickErr='';
+
+function renderSick(){
+  var html='<div class="card"><div class="card-title">Record Sick Animal</div>';
+  html+='<div class="field"><label>Date</label><input type="date" id="sk_date" value="'+sickForm.date+'"/></div>';
+
+  // Animal picker
+  html+='<div class="field"><label>Animal</label>';
+  ANIMAL_GROUPS.forEach(function(g){
+    html+='<div class="chip-group"><div class="chip-group-label" style="color:'+g.color+'">'+g.icon+' '+g.group+'</div><div class="chips">';
+    g.animals.forEach(function(a){
+      var sel=sickForm.animalKey===a.key;
+      html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:'+g.color+';background:'+g.color+'20;color:'+g.color+';border-width:2px':'')+'" onclick="setSickAnimal(\''+a.key+'\',\''+esc(a.label)+'\')">'+
+        (sel?'✓ ':'')+a.label+'</button>';
+    });
+    html+='</div></div>';
+  });
+  html+='<div class="chip-group"><div class="chip-group-label" style="color:#6B6355">✏️ Others (write in)</div><div class="chips">';
+  var selCustom=sickForm.animalKey==='custom';
+  html+='<button class="chip'+(selCustom?' active':'')+'" style="'+(selCustom?'border-color:#6B6355;background:#6B635520;color:#6B6355;border-width:2px':'')+'" onclick="setSickAnimal(\'custom\',\'\')">'+
+    (selCustom?'✓ Other':'Other')+'</button>';
+  html+='</div></div>';
+  if(selCustom){
+    html+='<input type="text" id="sk_custom" value="'+esc(sickForm.customAnimal)+'" placeholder="Type animal name…" style="width:100%;padding:8px 12px;border:1px solid #D8CFB8;border-radius:6px;background:#FBF8EF;font-size:13px;margin-top:6px"/>';
+  }
+  if(sickForm.animalKey&&sickForm.animalKey!=='custom') html+='<p style="font-size:12px;color:#A83E2C;font-weight:600;margin-top:4px">Selected: '+esc(sickForm.animalLabel)+'</p>';
+  html+='</div>';
+
+  html+='<div class="field"><label>Population Affected (No. of animals)</label><input type="number" id="sk_pop" value="'+esc(sickForm.population)+'" placeholder="0"/></div>';
+  html+='<div class="field"><label>Nature of Sickness</label><input type="text" id="sk_sick" value="'+esc(sickForm.sickness)+'" placeholder="e.g. Newcastle disease, coccidiosis…"/></div>';
+  html+='<div class="field"><label>Treatment Given</label><input type="text" id="sk_treat" value="'+esc(sickForm.treatment)+'" placeholder="e.g. Amprolium 20% in water for 5 days…"/></div>';
+  html+='<div class="field"><label>Note (optional)</label><input type="text" id="sk_note" value="'+esc(sickForm.note)+'" placeholder="e.g. vet consulted, isolate affected birds"/></div>';
+  if(sickErr) html+='<p class="err">'+esc(sickErr)+'</p>';
+  html+='<button class="btn btn-red" onclick="saveSick()">Save Sick Record</button></div>';
+
+  // Sick records table
+  if(state.sick.length){
+    html+='<div class="card" style="padding:0;overflow:hidden">';
+    html+='<div class="sec-header" style="background:#A83E2C11;border-bottom-color:#A83E2C33"><h3 style="color:#A83E2C">Sick Animals Record</h3></div>';
+    html+='<div style="overflow-x:auto"><table class="sum-table"><thead><tr><th>Date</th><th>Animal</th><th class="r">No.</th><th>Sickness</th><th>Treatment</th><th></th></tr></thead><tbody>';
+    state.sick.forEach(function(s){
+      html+='<tr><td style="white-space:nowrap">'+fmtDate(s.date)+'</td><td style="font-weight:600">'+esc(s.animalLabel)+'</td><td class="r" style="color:#A83E2C;font-weight:700">'+s.population+'</td><td>'+esc(s.sickness)+'</td><td style="color:#3C5A73">'+esc(s.treatment||'—')+'</td><td><button class="del-btn" onclick="delSick(\''+s.id+'\')">✕</button></td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+
+function setSickAnimal(key,label){
+  sickForm.animalKey=key; sickForm.animalLabel=label;
+  var els=['sk_date','sk_pop','sk_sick','sk_treat','sk_note','sk_custom'];
+  var vals={sk_date:'date',sk_pop:'population',sk_sick:'sickness',sk_treat:'treatment',sk_note:'note',sk_custom:'customAnimal'};
+  els.forEach(function(id){ var el=document.getElementById(id); if(el){ sickForm[vals[id]]=el.value; } });
+  renderContent();
+}
+
+function saveSick(){
+  sickErr='';
+  var fields={sk_date:'date',sk_pop:'population',sk_sick:'sickness',sk_treat:'treatment',sk_note:'note',sk_custom:'customAnimal'};
+  Object.keys(fields).forEach(function(id){ var el=document.getElementById(id); if(el) sickForm[fields[id]]=el.value; });
+  var animal=sickForm.animalKey==='custom'?sickForm.customAnimal.trim():sickForm.animalLabel;
+  if(!animal||!sickForm.population||!sickForm.sickness){sickErr='Select animal, enter population and sickness.';renderContent();return;}
+  var record={id:uid(),date:sickForm.date,animalKey:sickForm.animalKey,animalLabel:animal,
+    population:Number(sickForm.population),sickness:sickForm.sickness.trim(),treatment:sickForm.treatment.trim(),note:sickForm.note.trim()};
+  state.sick.unshift(record);
+  save('abobi_sick',state.sick);
+  sickForm.population=''; sickForm.sickness=''; sickForm.treatment=''; sickForm.note=''; sickErr='';
+  renderContent();
+}
+function delSick(id){
+  state.sick=state.sick.filter(function(s){return s.id!==id;});
+  save('abobi_sick',state.sick); renderContent();
+}
+
+// ═══════════════════════════════════════════════
+//  INCOME TAB
+// ═══════════════════════════════════════════════
+var incForm={date:today(),customerName:'',itemKey:'',itemLabel:'',isAnimal:false,animalCondition:'healthy',quantity:'',amountPaid:'',note:''};
+var incErr='';
+
+function renderIncome(){
+  var grand=state.income.reduce(function(s,r){return s+r.amountPaid;},0);
+  var html='';
+
+  if(state.income.length){
+    html+='<div class="kpi-row" style="grid-template-columns:1fr 1fr">';
+    html+='<div class="kpi"><div class="kpi-val" style="color:#3C5A73;font-size:18px">'+NGN(grand)+'</div><div class="kpi-label">Total Income Received</div></div>';
+    html+='<div class="kpi"><div class="kpi-val">'+state.income.length+'</div><div class="kpi-label">Payment Receipts</div></div></div>';
+
+    var map={};
+    state.income.forEach(function(r){
+      var k=r.itemKey+(r.animalCondition?'_'+r.animalCondition:'');
+      if(!map[k]) map[k]={label:r.itemLabel,cond:r.animalCondition,qty:0,total:0};
+      map[k].qty+=r.quantity; map[k].total+=r.amountPaid;
+    });
+    html+='<div class="card" style="padding:0;overflow:hidden">';
+    html+='<div class="sec-header" style="background:#3C5A7311;border-bottom-color:#3C5A7333"><h3>Income Summary</h3><span style="font-family:monospace;font-weight:700;color:#3C5A73">'+NGN(grand)+'</span></div>';
+    html+='<table class="sum-table"><thead><tr><th>Item</th><th>Condition</th><th class="r">Qty</th><th class="r">Amount (₦)</th></tr></thead><tbody>';
+    Object.values(map).forEach(function(r){
+      var badge=r.cond?'<span class="badge badge-'+r.cond+'">'+(r.cond==='healthy'?'Healthy':'Sick')+'</span>':'—';
+      html+='<tr><td>'+esc(r.label)+'</td><td>'+badge+'</td><td class="r">'+r.qty+'</td><td class="r" style="font-weight:700;color:#3C5A73">'+NGN(r.total)+'</td></tr>';
+    });
+    html+='</tbody><tfoot><tr><td colspan="3" style="font-weight:700">Total Income</td><td class="r" style="color:#3C5A73">'+NGN(grand)+'</td></tr></tfoot></table></div>';
+  }
+
+  html+='<div class="card"><div class="card-title">Record Income Receipt</div>';
+  html+='<p class="card-subtitle">Log payments received into the company account.</p>';
+  html+='<div class="row2">';
+  html+='<div class="field"><label>Date</label><input type="date" id="if_date" value="'+incForm.date+'"/></div>';
+  html+='<div class="field"><label>Customer Name (optional)</label><input type="text" id="if_name" value="'+esc(incForm.customerName)+'" placeholder="Full name / company"/></div></div>';
+
+  html+='<div class="field"><label>Item Purchased</label>';
+  INCOME_GROUPS.forEach(function(g){
+    html+='<div class="chip-group"><div class="chip-group-label" style="color:'+g.color+'">'+g.icon+' '+g.group+'</div><div class="chips">';
+    g.items.forEach(function(item){
+      var sel=incForm.itemKey===item.key;
+      html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:'+g.color+';background:'+g.color+'20;color:'+g.color+';border-width:2px':'')+'" onclick="setIncItem(\''+item.key+'\',\''+esc(item.label)+'\','+(item.isAnimal?'true':'false')+')">'+
+        (sel?'✓ ':'')+item.label+'</button>';
+    });
+    html+='</div></div>';
+  });
+  html+='</div>';
+
+  if(incForm.isAnimal&&incForm.itemKey){
+    html+='<div class="field"><label>Animal Condition</label><div class="cond-row">';
+    ['healthy','sick'].forEach(function(c){
+      var sel=incForm.animalCondition===c;
+      var col=c==='healthy'?'#6B8F71':'#A83E2C';
+      html+='<button class="cond-btn" style="'+(sel?'border-color:'+col+';background:'+col+'18;color:'+col:'border-color:#D8CFB8;color:#6B6355')+'" onclick="setCondition(\''+c+'\')">'+
+        (c==='healthy'?'✅ Healthy':'🤒 Sick')+'</button>';
+    });
+    html+='</div></div>';
+  }
+
+  html+='<div class="row2"><div class="field"><label>Quantity</label><input type="number" id="if_qty" value="'+esc(incForm.quantity)+'" placeholder="0"/></div>';
+  html+='<div class="field"><label>Amount Paid (₦)</label><input type="number" id="if_amt" value="'+esc(incForm.amountPaid)+'" placeholder="0"/></div></div>';
+  html+='<div class="field"><label>Note (optional)</label><input type="text" id="if_note" value="'+esc(incForm.note)+'" placeholder="e.g. bank transfer, invoice no."/></div>';
+  if(incErr) html+='<p class="err">'+esc(incErr)+'</p>';
+  html+='<button class="btn btn-blue" onclick="saveIncome()">Record Payment Received</button></div>';
+
+  html+='<div class="card-title" style="padding:0 2px 8px">Payment Receipts</div>';
+  if(!state.income.length){ html+='<p class="empty">No income recorded yet.</p>'; }
+  else {
+    state.income.forEach(function(r){
+      html+='<div class="history-item"><div class="history-main">';
+      html+='<div class="history-name">'+esc(r.customerName||'Customer not named')+'</div>';
+      html+='<div class="history-detail">'+esc(r.itemLabel)+' · qty '+r.quantity;
+      if(r.animalCondition) html+='<span class="badge badge-'+r.animalCondition+'">'+(r.animalCondition==='healthy'?'Healthy':'Sick')+'</span>';
+      html+='</div>';
+      html+='<div class="history-meta">'+fmtDate(r.date)+(r.note?' · '+esc(r.note):'')+' <strong style="color:#3C5A73">'+NGN(r.amountPaid)+'</strong></div>';
+      html+='</div><button class="del-btn" onclick="delIncome(\''+r.id+'\')">✕</button></div>';
+    });
+  }
+  return html;
+}
+
+function setIncItem(key,label,isAnimal){
+  var d=document.getElementById('if_date'); if(d) incForm.date=d.value;
+  var n=document.getElementById('if_name'); if(n) incForm.customerName=n.value;
+  var q=document.getElementById('if_qty'); if(q) incForm.quantity=q.value;
+  var a=document.getElementById('if_amt'); if(a) incForm.amountPaid=a.value;
+  var nt=document.getElementById('if_note'); if(nt) incForm.note=nt.value;
+  incForm.itemKey=key; incForm.itemLabel=label; incForm.isAnimal=isAnimal;
+  renderContent();
+}
+function setCondition(c){
+  incForm.animalCondition=c;
+  var d=document.getElementById('if_date'); if(d) incForm.date=d.value;
+  var n=document.getElementById('if_name'); if(n) incForm.customerName=n.value;
+  var q=document.getElementById('if_qty'); if(q) incForm.quantity=q.value;
+  var a=document.getElementById('if_amt'); if(a) incForm.amountPaid=a.value;
+  var nt=document.getElementById('if_note'); if(nt) incForm.note=nt.value;
+  renderContent();
+}
+function saveIncome(){
+  incErr='';
+  var d=document.getElementById('if_date'); if(d) incForm.date=d.value;
+  var n=document.getElementById('if_name'); if(n) incForm.customerName=n.value;
+  var q=document.getElementById('if_qty'); if(q) incForm.quantity=q.value;
+  var a=document.getElementById('if_amt'); if(a) incForm.amountPaid=a.value;
+  var nt=document.getElementById('if_note'); if(nt) incForm.note=nt.value;
+  if(!incForm.itemKey||!incForm.quantity||!incForm.amountPaid){
+    incErr='Select an item, enter quantity and amount paid.'; renderContent(); return;
+  }
+  var record={id:uid(),date:incForm.date,customerName:incForm.customerName.trim(),
+    itemKey:incForm.itemKey,itemLabel:incForm.itemLabel,isAnimal:incForm.isAnimal,
+    animalCondition:incForm.isAnimal?incForm.animalCondition:'',
+    quantity:Number(incForm.quantity),amountPaid:Number(incForm.amountPaid),note:incForm.note.trim()};
+  state.income.unshift(record);
+  save('abobi_income',state.income);
+  incForm.customerName=''; incForm.quantity=''; incForm.amountPaid=''; incForm.note=''; incErr='';
+  renderContent();
+}
+function delIncome(id){
+  state.income=state.income.filter(function(r){return r.id!==id;});
+  save('abobi_income',state.income); renderContent();
+}
+
+
+// ═══════════════════════════════════════════════
+//  EXPENSES TAB
+// ═══════════════════════════════════════════════
+var EXP_CATS = [
+  {key:'feed',      label:'Feed',                color:'#8A6A3C'},
+  {key:'medication',label:'Medication / Vet',    color:'#C08A28'},
+  {key:'labour',    label:'Labour / Wages',      color:'#3C5A73'},
+  {key:'fuel',      label:'Fuel / Transport',    color:'#7B2D2D'},
+  {key:'power',     label:'Electricity / Power', color:'#6B8F71'},
+  {key:'repairs',   label:'Repairs / Maintenance',color:'#9A5B3A'},
+  {key:'supplies',  label:'Equipment / Supplies',color:'#6B6355'},
+  {key:'stock',     label:'Animals Purchased',   color:'#A83E2C'},
+  {key:'other',     label:'Other',               color:'#6B6355'}
+];
+var expForm={date:today(),category:'',description:'',amount:'',note:''};
+var expErr='';
+
+function renderExpenses(){
+  var grand=state.expenses.reduce(function(s,r){return s+r.amount;},0);
+  var html='';
+
+  if(state.expenses.length){
+    html+='<div class="kpi-row" style="grid-template-columns:1fr 1fr">';
+    html+='<div class="kpi"><div class="kpi-val" style="color:#A83E2C;font-size:18px">'+NGN(grand)+'</div><div class="kpi-label">Total Expenses</div></div>';
+    html+='<div class="kpi"><div class="kpi-val">'+state.expenses.length+'</div><div class="kpi-label">Expense Records</div></div></div>';
+
+    var map={};
+    state.expenses.forEach(function(r){
+      if(!map[r.category]) map[r.category]={label:r.categoryLabel,total:0,count:0};
+      map[r.category].total+=r.amount; map[r.category].count+=1;
+    });
+    html+='<div class="card" style="padding:0;overflow:hidden">';
+    html+='<div class="sec-header" style="background:#A83E2C11;border-bottom-color:#A83E2C33"><h3>Expenses Summary</h3><span style="font-family:monospace;font-weight:700;color:#A83E2C">'+NGN(grand)+'</span></div>';
+    html+='<table class="sum-table"><thead><tr><th>Category</th><th class="r">Records</th><th class="r">Amount (₦)</th></tr></thead><tbody>';
+    Object.keys(map).forEach(function(k){
+      var r=map[k];
+      html+='<tr><td>'+esc(r.label)+'</td><td class="r">'+r.count+'</td><td class="r" style="font-weight:700;color:#A83E2C">'+NGN(r.total)+'</td></tr>';
+    });
+    html+='</tbody><tfoot><tr><td colspan="2" style="font-weight:700">Total Expenses</td><td class="r" style="color:#A83E2C">'+NGN(grand)+'</td></tr></tfoot></table></div>';
+  }
+
+  html+='<div class="card"><div class="card-title">Record Expense</div>';
+  html+='<p class="card-subtitle">Log money spent by the farm.</p>';
+  html+='<div class="field"><label>Date</label><input type="date" id="ex_date" value="'+expForm.date+'"/></div>';
+  html+='<div class="field"><label>Category</label><div class="chips">';
+  EXP_CATS.forEach(function(c){
+    var sel=expForm.category===c.key;
+    html+='<button class="chip'+(sel?' active':'')+'" style="'+(sel?'border-color:'+c.color+';background:'+c.color+'20;color:'+c.color+';border-width:2px':'')+'" onclick="setExpCat(\''+c.key+'\')">'+(sel?'✓ ':'')+c.label+'</button>';
+  });
+  html+='</div></div>';
+  html+='<div class="field"><label>Description</label><input type="text" id="ex_desc" value="'+esc(expForm.description)+'" placeholder="e.g. 20 bags layer mash, generator fuel"/></div>';
+  html+='<div class="field"><label>Amount (₦)</label><input type="number" id="ex_amt" value="'+esc(expForm.amount)+'" placeholder="0"/></div>';
+  html+='<div class="field"><label>Note (optional)</label><input type="text" id="ex_note" value="'+esc(expForm.note)+'" placeholder="e.g. cash, bank transfer, supplier"/></div>';
+  if(expErr) html+='<p class="err">'+esc(expErr)+'</p>';
+  html+='<button class="btn btn-red" onclick="saveExpense()">Save Expense</button></div>';
+
+  html+='<div class="card-title" style="padding:0 2px 8px">Expense Records</div>';
+  if(!state.expenses.length){ html+='<p class="empty">No expenses recorded yet.</p>'; }
+  else {
+    state.expenses.forEach(function(r){
+      html+='<div class="history-item"><div class="history-main">';
+      html+='<div class="history-name" style="color:#A83E2C">'+esc(r.categoryLabel)+'</div>';
+      if(r.description) html+='<div class="history-detail">'+esc(r.description)+'</div>';
+      html+='<div class="history-meta">'+fmtDate(r.date)+(r.note?' · '+esc(r.note):'')+' <strong style="color:#A83E2C">'+NGN(r.amount)+'</strong></div>';
+      html+='</div><button class="del-btn" onclick="delExpense(\''+r.id+'\')">✕</button></div>';
+    });
+  }
+  return html;
+}
+
+function readExpForm(){
+  var m={ex_date:'date',ex_desc:'description',ex_amt:'amount',ex_note:'note'};
+  Object.keys(m).forEach(function(id){ var el=document.getElementById(id); if(el) expForm[m[id]]=el.value; });
+}
+function setExpCat(key){ readExpForm(); expForm.category=key; renderContent(); }
+function saveExpense(){
+  readExpForm(); expErr='';
+  if(!expForm.category||!expForm.amount){ expErr='Select a category and enter the amount.'; renderContent(); return; }
+  var cat=EXP_CATS.filter(function(c){return c.key===expForm.category;})[0];
+  state.expenses.unshift({id:uid(),date:expForm.date,category:cat.key,categoryLabel:cat.label,
+    description:expForm.description.trim(),amount:Number(expForm.amount),note:expForm.note.trim()});
+  save('abobi_expenses',state.expenses);
+  expForm.description=''; expForm.amount=''; expForm.note=''; expErr='';
+  renderContent();
+}
+function delExpense(id){
+  state.expenses=state.expenses.filter(function(r){return r.id!==id;});
+  save('abobi_expenses',state.expenses); renderContent();
+}
+
+// ═══════════════════════════════════════════════
+//  AGGREGATION
+// ═══════════════════════════════════════════════
+function aggregate(list){
+  var cat={};
+  CATS.forEach(function(c){cat[c.key]={qty:0,value:0};});
+  list.forEach(function(e){ if(cat[e.category]){ cat[e.category].qty+=e.quantity; cat[e.category].value+=e.value||0; } });
+  var feedByType={};
+  FEED_TYPES.forEach(function(f){feedByType[f.key]={qty:0,value:0};});
+  list.filter(function(e){return e.category==='feed'&&e.feedType;}).forEach(function(e){
+    var k=feedByType[e.feedType]?e.feedType:'other_feed';
+    feedByType[k].qty+=e.quantity; feedByType[k].value+=e.value||0;
+  });
+  var pen={};
+  PENS.forEach(function(p){pen[p]={arrivals:0,births:0,mortality:0,slaughter:0,culling:0,sales:0};});
+  list.forEach(function(e){
+    if(!e.pen||!pen[e.pen]) return;
+    if(e.category==='arrival') pen[e.pen].arrivals+=e.quantity;
+    if(e.category==='birth')   pen[e.pen].births+=e.quantity;
+    if(e.category==='mortality') pen[e.pen].mortality+=e.quantity;
+    if(e.category==='slaughter') pen[e.pen].slaughter+=e.quantity;
+    if(e.category==='culling') pen[e.pen].culling+=e.quantity;
+    if(e.category==='sale')    pen[e.pen].sales+=e.quantity;
+  });
+  var stockByAnimal={};
+  list.forEach(function(e){
+    var sign=e.category==='arrival'||e.category==='birth'?1:e.category==='mortality'||e.category==='slaughter'||e.category==='culling'||e.category==='sale'?-1:0;
+    if(!sign) return;
+    if(!stockByAnimal[e.animalType]) stockByAnimal[e.animalType]={in:0,out:0};
+    if(sign>0) stockByAnimal[e.animalType].in+=e.quantity;
+    else stockByAnimal[e.animalType].out+=e.quantity;
+  });
+  var inBirths=cat.arrival.qty+cat.birth.qty;
+  var mort=cat.mortality.qty;
+  var mortRate=(inBirths+mort)>0?((mort/(inBirths+mort))*100).toFixed(1):'0.0';
+  return {cat:cat,pen:pen,feedByType:feedByType,stockByAnimal:stockByAnimal,
+    totalIn:inBirths,totalMort:mort,mortRate:mortRate,
+    salesQty:cat.sale.qty,salesRev:cat.sale.value,
+    feedCost:cat.feed.value,medCost:cat.medication.value};
+}
+
+// ═══════════════════════════════════════════════
+//  SVG BAR CHART
+// ═══════════════════════════════════════════════
+function barChart(data,keyField){
+  if(!data.length) return '';
+  var W=340,H=160,padL=28,padB=20,padT=6,padR=4;
+  var iW=W-padL-padR, iH=H-padB-padT;
+  var cats=CATS.filter(function(c){return data.some(function(d){return (d[c.key]||0)>0;});});
+  var maxVal=0;
+  data.forEach(function(d){
+    var sum=0; cats.forEach(function(c){sum+=(d[c.key]||0);}); if(sum>maxVal)maxVal=sum;
+  });
+  if(!maxVal) return '';
+  var bw=iW/data.length;
+  var svg='<svg width="100%" viewBox="0 0 '+W+' '+H+'" style="display:block">';
+  // gridlines
+  [0,0.25,0.5,0.75,1].forEach(function(f){
+    var y=padT+iH*(1-f);
+    svg+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#E4DEC8" stroke-width="1"/>';
+    if(f>0) svg+='<text x="'+(padL-3)+'" y="'+(y+3)+'" text-anchor="end" font-size="8" fill="#6B6355">'+Math.round(maxVal*f)+'</text>';
+  });
+  data.forEach(function(d,di){
+    var x=padL+di*bw;
+    var yOff=0;
+    cats.forEach(function(c){
+      var val=d[c.key]||0;
+      if(!val) return;
+      var bh=(val/maxVal)*iH;
+      var ry=padT+iH-yOff-bh;
+      svg+='<rect x="'+(x+1)+'" y="'+ry+'" width="'+(bw-2)+'" height="'+bh+'" fill="'+c.color+'" rx="1"/>';
+      yOff+=bh;
+    });
+    var label=d[keyField]||'';
+    svg+='<text x="'+(x+bw/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="8" fill="#6B6355">'+esc(label)+'</text>';
+  });
+  svg+='</svg>';
+  return '<div class="chart-wrap">'+svg+'</div>';
+}
+
+// ═══════════════════════════════════════════════
+//  PERIOD REPORT (shared by weekly + monthly)
+// ═══════════════════════════════════════════════
+var weekStart=startOfWeek(today());
+var monthYM=today().slice(0,7);
+
+function renderPeriod(label,entries,chartData,chartKey,summaryTitle,onPrev,onNext,isWeekly,dateFilter){
+  var a=aggregate(entries);
+  var totalStock=Object.values(state.stock).reduce(function(s,n){return s+n;},0);
+
+  var summary='';
+  if(!entries.length){
+    summary='No activity logged for '+label+' yet.';
+  } else {
+    var sl=Object.keys(a.stockByAnimal).length?
+      Object.keys(a.stockByAnimal).map(function(k){var v=a.stockByAnimal[k];var net=v.in-v.out;return k+' ('+(net>=0?'+':'')+net+')';}).join(', '):
+      'no stock-moving activity';
+    summary='For '+label+', the farm recorded '+a.totalIn+' new animals against '+a.totalMort+' mortalities ('+a.mortRate+'% rate). '+
+      a.salesQty+' units sold for '+NGN(a.salesRev)+'. Feed: '+NGN(a.feedCost)+'; Medication: '+NGN(a.medCost)+
+      '. Total spend: '+NGN(a.feedCost+a.medCost)+'. Net movement: '+sl+'.';
+  }
+
+  var html='';
+
+  // Nav
+  html+='<div class="card" style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center">';
+  html+='<button onclick="'+onPrev+'" style="background:none;border:none;font-size:18px;cursor:pointer;color:#3C5A73;font-weight:700">‹</button>';
+  html+='<span style="font-family:monospace;font-size:13px;font-weight:600">'+esc(label)+'</span>';
+  html+='<button onclick="'+onNext+'" style="background:none;border:none;font-size:18px;cursor:pointer;color:#3C5A73;font-weight:700">›</button></div>';
+
+  // KPIs
+  html+='<div class="kpi-row">';
+  html+='<div class="kpi"><div class="kpi-val" style="color:#6B8F71">'+a.totalIn+'</div><div class="kpi-label">Arrivals + Births</div></div>';
+  html+='<div class="kpi"><div class="kpi-val" style="color:#A83E2C">'+a.totalMort+'</div><div class="kpi-label">Mortality</div><div class="kpi-sub">'+a.mortRate+'%</div></div>';
+  html+='<div class="kpi"><div class="kpi-val" style="color:#3C5A73">'+a.salesQty+'</div><div class="kpi-label">Sold</div><div class="kpi-sub">'+NGN(a.salesRev)+'</div></div>';
+  html+='</div>';
+
+  // Summary text
+  html+='<div class="card"><div class="card-title">'+esc(summaryTitle)+'</div><p style="font-size:13px;line-height:1.6;color:#3A362D">'+esc(summary)+'</p></div>';
+
+  // Chart
+  if(chartData.length){
+    html+='<div class="card"><div class="card-title">'+esc(isWeekly?'Daily Activity':'Activity by Week')+'</div>'+barChart(chartData,chartKey)+'</div>';
+
+    // Legend
+    html+='<div class="card" style="padding:10px 12px"><div style="display:flex;flex-wrap:wrap;gap:6px">';
+    CATS.forEach(function(c){
+      if(entries.some(function(e){return e.category===c.key;})){
+        html+='<span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:'+c.color+';display:inline-block"></span>'+c.label+'</span>';
+      }
+    });
+    html+='</div></div>';
+  }
+
+  // Present Animal Stock
+  html+='<div class="card" style="padding:0;overflow:hidden">';
+  html+='<div class="sec-header"><h3>Present Animal Stock</h3><span style="font-family:monospace;font-weight:700;color:#3C5A73">Total: '+totalStock+'</span></div>';
+  html+='<table class="sum-table"><thead><tr><th>Animal</th><th class="r">Count</th><th>Group</th></tr></thead><tbody>';
+  ANIMAL_GROUPS.forEach(function(g){
+    g.animals.forEach(function(a){
+      var cnt=state.stock[a.key]||0;
+      html+='<tr><td>'+a.label+'</td><td class="r" style="font-weight:700;color:'+(cnt>0?'#1F2A22':'#BCBAB2')+'">'+cnt+'</td>';
+      html+='<td><span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:'+g.color+'22;color:'+g.color+'">'+g.group+'</span></td></tr>';
+    });
+  });
+  html+='</tbody></table></div>';
+
+  // Activity table
+  html+='<div class="card"><div class="card-title">Activity Breakdown</div>';
+  html+='<table class="sum-table"><thead><tr><th>Category</th><th class="r">Qty</th></tr></thead><tbody>';
+  CATS.forEach(function(c){
+    html+='<tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:'+c.color+'"></span>'+c.label+'</span></td><td class="r">'+a.cat[c.key].qty+'</td></tr>';
+  });
+  html+='</tbody></table>';
+
+  if(Object.keys(a.stockByAnimal).length){
+    html+='<div class="card-title" style="margin-top:12px;font-size:14px">Net Stock Movement</div>';
+    html+='<table class="sum-table"><thead><tr><th>Type</th><th class="r">In</th><th class="r">Out</th><th class="r">Net</th></tr></thead><tbody>';
+    Object.keys(a.stockByAnimal).forEach(function(k){
+      var v=a.stockByAnimal[k]; var net=v.in-v.out;
+      html+='<tr><td>'+esc(k)+'</td><td class="r">'+v.in+'</td><td class="r">'+v.out+'</td><td class="r" style="font-weight:700">'+(net>=0?'+':'')+net+'</td></tr>';
+    });
+    html+='</tbody></table>';
+  }
+  html+='</div>';
+
+  // Layer pens
+  html+='<div class="card"><div class="card-title">Layer Pens</div>';
+  html+='<div style="overflow-x:auto"><table class="pen-table"><thead><tr><th style="text-align:left">Pen</th><th>Arrivals</th><th>Births</th><th>Deaths</th><th>Slaughtered</th><th>Culled</th><th>Sold</th><th>Net</th></tr></thead><tbody>';
+  PENS.forEach(function(p){
+    var v=a.pen[p];
+    var net=v.arrivals+v.births-v.mortality-v.slaughter-v.culling-v.sales;
+    html+='<tr><td style="font-weight:600;text-align:left">'+p+'</td><td>'+v.arrivals+'</td><td>'+v.births+'</td><td style="color:#A83E2C">'+v.mortality+'</td><td style="color:#7B2D2D">'+v.slaughter+'</td><td style="color:#9A5B3A">'+v.culling+'</td><td>'+v.sales+'</td><td style="font-weight:700">'+(net>=0?'+':'')+net+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<p style="font-size:10px;color:#6B6355;margin-top:6px">Entries without a pen selected are excluded.</p></div>';
+
+  // Costs
+  html+='<div class="card" style="padding:0;overflow:hidden">';
+  html+='<div class="sec-header" style="background:#8A6A3C11;border-bottom-color:#8A6A3C33"><h3>Costs</h3></div>';
+  html+='<div style="padding:10px 14px">';
+  html+='<div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#8A6A3C;margin-bottom:6px">Feed</div>';
+  html+='<table class="sum-table"><thead><tr><th>Type</th><th class="r">Qty</th><th class="r">Value</th></tr></thead><tbody>';
+  FEED_TYPES.forEach(function(ft){
+    var d=a.feedByType[ft.key]||{qty:0,value:0};
+    html+='<tr><td><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:'+ft.color+'"></span>'+ft.label+'</span></td>';
+    html+='<td class="r">'+(d.qty||'—')+'</td><td class="r" style="font-weight:600">'+(d.value>0?NGN(d.value):'—')+'</td></tr>';
+  });
+  html+='</tbody><tfoot><tr><td colspan="2" style="font-weight:700;color:#8A6A3C">Feed subtotal</td><td class="r" style="font-weight:700;color:#8A6A3C">'+NGN(a.feedCost)+'</td></tr></tfoot></table>';
+  html+='<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EFEADC;font-size:13px"><span style="color:#C08A28;font-weight:600">Medication</span><span style="font-weight:700;font-family:monospace">'+NGN(a.medCost)+'</span></div>';
+  html+='<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px"><span style="font-weight:700">Total Spend</span><span style="font-weight:700;color:#A83E2C;font-family:monospace">'+NGN(a.feedCost+a.medCost)+'</span></div>';
+  html+='</div></div>';
+
+  // Expenses recorded in the Expenses tab for this period
+  var pExp=state.expenses.filter(function(r){return dateFilter(r.date);});
+  var pExpTotal=pExp.reduce(function(s,r){return s+r.amount;},0);
+  var pExpMap={};
+  pExp.forEach(function(r){
+    if(!pExpMap[r.category]) pExpMap[r.category]={label:r.categoryLabel,total:0,count:0};
+    pExpMap[r.category].total+=r.amount; pExpMap[r.category].count+=1;
+  });
+  html+='<div class="card" style="padding:0;overflow:hidden">';
+  html+='<div class="sec-header" style="background:#A83E2C11;border-bottom-color:#A83E2C33"><h3>Expenses</h3><span style="font-family:monospace;font-weight:700;color:#A83E2C">'+NGN(pExpTotal)+'</span></div>';
+  if(!pExp.length){
+    html+='<p class="empty" style="padding:10px 14px">No expenses recorded for this period.</p>';
+  } else {
+    html+='<table class="sum-table"><thead><tr><th>Category</th><th class="r">Records</th><th class="r">Amount (₦)</th></tr></thead><tbody>';
+    Object.keys(pExpMap).forEach(function(k){
+      var r=pExpMap[k];
+      html+='<tr><td>'+esc(r.label)+'</td><td class="r">'+r.count+'</td><td class="r" style="font-weight:700;color:#A83E2C">'+NGN(r.total)+'</td></tr>';
+    });
+    html+='</tbody><tfoot><tr><td colspan="2" style="font-weight:700">Total Expenses</td><td class="r" style="color:#A83E2C">'+NGN(pExpTotal)+'</td></tr></tfoot></table>';
+  }
+  html+='</div>';
+
+  return html;
+}
+
+// ═══════════════════════════════════════════════
+//  WEEKLY TAB
+// ═══════════════════════════════════════════════
+function renderWeekly(){
+  var weekEnd=addDays(weekStart,6);
+  var label=fmtDate(weekStart)+' – '+fmtDate(weekEnd);
+  var wEntries=state.entries.filter(function(e){return e.date>=weekStart&&e.date<=weekEnd;});
+  var days=[];
+  for(var i=0;i<7;i++){
+    var d=addDays(weekStart,i);
+    var row={label:fmtDate(d)};
+    CATS.forEach(function(c){row[c.key]=0;});
+    wEntries.filter(function(e){return e.date===d;}).forEach(function(e){row[e.category]+=e.quantity;});
+    days.push(row);
+  }
+  return renderPeriod(label,wEntries,days,'label','Weekly Summary','prevWeek()','nextWeek()',true,function(d){return d>=weekStart&&d<=addDays(weekStart,6);});
+}
+function prevWeek(){ weekStart=addDays(weekStart,-7); renderContent(); }
+function nextWeek(){ weekStart=addDays(weekStart,7);  renderContent(); }
+
+// ═══════════════════════════════════════════════
+//  MONTHLY TAB
+// ═══════════════════════════════════════════════
+function renderMonthly(){
+  var label=monthLabel(monthYM);
+  var mEntries=state.entries.filter(function(e){return e.date.slice(0,7)===monthYM;});
+  var buckets={};
+  mEntries.forEach(function(e){
+    var k=weekOfMonth(e.date);
+    if(!buckets[k]){buckets[k]={label:k};CATS.forEach(function(c){buckets[k][c.key]=0;});}
+    buckets[k][e.category]+=e.quantity;
+  });
+  var weeks=Object.keys(buckets).sort().map(function(k){return buckets[k];});
+  return renderPeriod(label,mEntries,weeks,'label','Monthly Summary','prevMonth()','nextMonth()',false,function(d){return d.slice(0,7)===monthYM;});
+}
+function prevMonth(){ monthYM=addMonths(monthYM,-1); renderContent(); }
+function nextMonth(){ monthYM=addMonths(monthYM,1);  renderContent(); }
+
+
+// ═══════════════════════════════════════════════
+//  HISTORICAL RECORDS & CUSTOM PERIOD REPORTS
+// ═══════════════════════════════════════════════
+var historyFrom=addDays(today(),-13);
+var historyTo=today();
+
+function shiftMonthsISO(iso, months){
+  var p=iso.split('-').map(Number), d=new Date(p[0],p[1]-1+months,1);
+  var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  d.setDate(Math.min(p[2],last));
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function setHistoryPreset(kind){
+  var end=today(), start=end;
+  if(kind==='7d') start=addDays(end,-6);
+  else if(kind==='14d') start=addDays(end,-13);
+  else if(kind==='30d') start=addDays(end,-29);
+  else if(kind==='3m') start=shiftMonthsISO(end,-3);
+  else if(kind==='6m') start=shiftMonthsISO(end,-6);
+  else if(kind==='10m') start=shiftMonthsISO(end,-10);
+  else if(kind==='12m') start=shiftMonthsISO(end,-12);
+  else if(kind==='all'){
+    var dates=[];
+    ['entries','sales','sick','income','expenses'].forEach(function(k){
+      (state[k]||[]).forEach(function(r){if(r.date) dates.push(r.date);});
+    });
+    start=dates.length?dates.sort()[0]:end;
+  }
+  historyFrom=start; historyTo=end; renderContent();
+}
+function inHistory(date){return !!date && date>=historyFrom && date<=historyTo;}
+function historyRecords(){
+  return {
+    entries:state.entries.filter(function(r){return inHistory(r.date);}),
+    sales:state.sales.filter(function(r){return inHistory(r.date);}),
+    sick:state.sick.filter(function(r){return inHistory(r.date);}),
+    income:state.income.filter(function(r){return inHistory(r.date);}),
+    expenses:state.expenses.filter(function(r){return inHistory(r.date);})
+  };
+}
+function renderHistory(){
+  var r=historyRecords(), a=aggregate(r.entries);
+  var rev=r.sales.reduce(function(s,x){return s+(Number(x.total)||0);},0);
+  var received=r.income.reduce(function(s,x){return s+(Number(x.amountPaid)||0);},0);
+  var spent=r.expenses.reduce(function(s,x){return s+(Number(x.amount)||0);},0);
+  var eggs=r.entries.filter(function(x){return x.category==='picks';}).reduce(function(s,x){return s+(Number(x.quantity)||0);},0);
+  var html='<div class="card"><div class="card-title">Historical Reports</div>';
+  html+='<p class="card-subtitle">Choose any period to retrieve saved records from that date range. Your records are kept on this device until you clear app/browser data.</p>';
+  html+='<div class="chips" style="margin-bottom:10px">';
+  [['7d','7 days'],['14d','2 weeks'],['30d','30 days'],['3m','3 months'],['6m','6 months'],['10m','10 months'],['12m','12 months'],['all','All records']].forEach(function(p){
+    html+='<button class="chip" onclick="setHistoryPreset(\''+p[0]+'\')">'+p[1]+'</button>';
+  });
+  html+='</div><div class="row2"><div class="field"><label>From</label><input type="date" id="hist_from" value="'+historyFrom+'"/></div>';
+  html+='<div class="field"><label>To</label><input type="date" id="hist_to" value="'+historyTo+'"/></div></div>';
+  html+='<button class="btn btn-green" onclick="applyHistoryDates()">Fetch Report</button>';
+  html+='<button class="btn btn-blue" onclick="printHistory()">Print / Save PDF</button>';
+  html+='<button class="btn btn-blue" onclick="exportHistoryCSV()">Download CSV</button></div>';
+
+  html+='<div class="kpi-row">';
+  html+='<div class="kpi"><div class="kpi-val">'+r.entries.length+'</div><div class="kpi-label">Activity Logs</div></div>';
+  html+='<div class="kpi"><div class="kpi-val" style="color:#D4A017">'+eggs.toLocaleString('en-NG')+'</div><div class="kpi-label">Eggs Collected</div></div>';
+  html+='<div class="kpi"><div class="kpi-val" style="color:#A83E2C">'+a.totalMort+'</div><div class="kpi-label">Mortality</div></div></div>';
+  html+='<div class="card"><div class="card-title">Financial Summary</div>';
+  html+='<table class="sum-table"><tbody>';
+  html+='<tr><td>Sales recorded</td><td class="r">'+NGN(rev)+'</td></tr>';
+  html+='<tr><td>Income received</td><td class="r">'+NGN(received)+'</td></tr>';
+  html+='<tr><td>Expenses recorded</td><td class="r">'+NGN(spent)+'</td></tr>';
+  html+='<tr><td>Feed + medication values in activity log</td><td class="r">'+NGN(a.feedCost+a.medCost)+'</td></tr>';
+  html+='</tbody></table><p class="card-subtitle" style="margin-top:8px">Sales and income are shown separately because they may represent different recording workflows. Avoid adding them together unless they are not duplicate records.</p></div>';
+
+  function section(title, rows, columns, renderRow){
+    html+='<div class="card" style="padding:0;overflow:hidden"><div class="sec-header"><h3>'+title+'</h3><span>'+rows.length+' records</span></div>';
+    if(!rows.length){html+='<p class="empty" style="padding:10px 14px">No records in this period.</p>';}
+    else{
+      html+='<div style="overflow-x:auto"><table class="sum-table"><thead><tr>';
+      columns.forEach(function(c){html+='<th>'+c+'</th>';});
+      html+='</tr></thead><tbody>';
+      rows.slice().sort(function(x,y){return x.date.localeCompare(y.date);}).forEach(function(x){html+=renderRow(x);});
+      html+='</tbody></table></div>';
+    }
+    html+='</div>';
+  }
+  section('Daily Activity',r.entries,['Date','Category','Item / Animal','Qty','Details'],function(x){
+    var cat=CAT_MAP[x.category]||{label:x.category};
+    var details=[x.pen,x.feedType?((FEED_TYPES.find(function(f){return f.key===x.feedType;})||{}).label||''):'',x.note].filter(Boolean).join(' · ');
+    if(x.category==='picks'&&x.penData){
+      details=PENS.map(function(p){var v=x.penData[p]||{};return p+': '+(v.crates||0)+' crates, '+(v.pieces||0)+' pcs';}).join(' | ');
+    }
+    return '<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(cat.label)+'</td><td>'+esc(x.animalType||'—')+'</td><td class="r">'+(x.quantity||0)+'</td><td>'+esc(details||'—')+'</td></tr>';
+  });
+  section('Sales',r.sales,['Date','Item','Qty','Unit Price','Total'],function(x){
+    return '<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.itemLabel)+'</td><td class="r">'+x.qty+'</td><td class="r">'+NGN(x.unitPrice)+'</td><td class="r">'+NGN(x.total)+'</td></tr>';
+  });
+  section('Income Receipts',r.income,['Date','Customer','Item','Qty','Amount'],function(x){
+    return '<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.customerName||'—')+'</td><td>'+esc(x.itemLabel)+'</td><td class="r">'+x.quantity+'</td><td class="r">'+NGN(x.amountPaid)+'</td></tr>';
+  });
+  section('Expenses',r.expenses,['Date','Category','Description','Amount'],function(x){
+    return '<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.categoryLabel)+'</td><td>'+esc(x.description||x.note||'—')+'</td><td class="r">'+NGN(x.amount)+'</td></tr>';
+  });
+  section('Sick Animal Records',r.sick,['Date','Animal','Affected','Sickness','Treatment'],function(x){
+    return '<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.animalLabel)+'</td><td class="r">'+x.population+'</td><td>'+esc(x.sickness)+'</td><td>'+esc(x.treatment||'—')+'</td></tr>';
+  });
+  html+='<div class="card"><div class="card-title">Protect Your Farm Data</div>';
+  html+='<p class="card-subtitle">Download a complete backup regularly, especially before changing phones or clearing browser data.</p>';
+  html+='<button class="btn btn-green" onclick="backupFarmData()">Download Full Backup (JSON)</button>';
+  html+='<label class="btn btn-blue" style="display:block;text-align:center">Restore Backup <input type="file" accept="application/json,.json" onchange="restoreFarmData(event)" style="display:none"/></label></div>';
+  return html;
+}
+function applyHistoryDates(){
+  var f=document.getElementById('hist_from'),t=document.getElementById('hist_to');
+  if(f) historyFrom=f.value; if(t) historyTo=t.value;
+  if(!historyFrom||!historyTo||historyFrom>historyTo){alert('Please choose a valid date range.');return;}
+  renderContent();
+}
+function downloadBlob(content,type,name){
+  var blob=new Blob([content],{type:type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);
+}
+function backupFarmData(){
+  var payload={app:'A.BOBI FARMS NIG.LTD',backupVersion:1,createdAt:new Date().toISOString(),
+    entries:state.entries,stock:state.stock,sales:state.sales,sick:state.sick,income:state.income,expenses:state.expenses};
+  downloadBlob(JSON.stringify(payload,null,2),'application/json','abobi-farm-backup-'+today()+'.json');
+}
+function restoreFarmData(ev){
+  var file=ev.target.files&&ev.target.files[0]; if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(reader.result);
+      if(!d||!Array.isArray(d.entries)||!d.stock||!Array.isArray(d.sales)||!Array.isArray(d.sick)||!Array.isArray(d.income)||!Array.isArray(d.expenses)) throw new Error('Invalid backup');
+      if(!confirm('Restore this backup? Current records on this device will be replaced.'))return;
+      state.entries=d.entries;state.stock=d.stock;state.sales=d.sales;state.sick=d.sick;state.income=d.income;state.expenses=d.expenses;
+      save('abobi_entries',state.entries);save('abobi_stock',state.stock);save('abobi_sales',state.sales);
+      save('abobi_sick',state.sick);save('abobi_income',state.income);save('abobi_expenses',state.expenses);
+      alert('Backup restored successfully.');renderContent();
+    }catch(e){alert('Could not restore this file. Please select a valid A.BOBI Farm backup.');}
+  };
+  reader.readAsText(file);
+}
+function exportHistoryCSV(){
+  var r=historyRecords(), rows=[['Record Type','Date','Category / Item','Animal / Customer / Description','Quantity','Amount','Notes']];
+  r.entries.forEach(function(x){rows.push(['Activity',x.date,(CAT_MAP[x.category]||{}).label||x.category,x.animalType||'',x.quantity||0,x.value||0,x.note||'']);});
+  r.sales.forEach(function(x){rows.push(['Sale',x.date,x.itemLabel,'',x.qty,x.total,x.note||'']);});
+  r.income.forEach(function(x){rows.push(['Income',x.date,x.itemLabel,x.customerName||'',x.quantity,x.amountPaid,x.note||'']);});
+  r.expenses.forEach(function(x){rows.push(['Expense',x.date,x.categoryLabel,x.description||'', '',x.amount,x.note||'']);});
+  r.sick.forEach(function(x){rows.push(['Sick',x.date,x.animalLabel,x.sickness,x.population,'',x.treatment||'']);});
+  var csv=rows.map(function(row){return row.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+  downloadBlob('\ufeff'+csv,'text/csv;charset=utf-8','abobi-farm-report-'+historyFrom+'-to-'+historyTo+'.csv');
+}
+function printHistory(){
+  var content=document.getElementById('content');
+  if(!content)return;
+  var w=window.open('','_blank');
+  if(!w){alert('Allow pop-ups to print or save as PDF.');return;}
+  w.document.write('<html><head><title>A.BOBI Farms Historical Report</title><style>body{font:12px Arial;color:#222;padding:20px}h1{font-size:20px} .card{border:1px solid #ccc;padding:10px;margin:10px 0;break-inside:avoid}.card-title{font-size:16px;font-weight:bold;margin-bottom:8px}table{width:100%;border-collapse:collapse;font-size:10px}td,th{border:1px solid #ddd;padding:5px;text-align:left}.r{text-align:right}.kpi-row{display:flex;gap:10px}.kpi{border:1px solid #ddd;padding:8px;flex:1}.kpi-val{font-size:18px;font-weight:bold}.chips,button,label.btn{display:none!important}p{line-height:1.5}</style></head><body><h1>A.BOBI FARMS NIG.LTD — Historical Report</h1><p>'+fmtDate(historyFrom)+' to '+fmtDate(historyTo)+'</p>'+content.innerHTML+'</body></html>');
+  w.document.close();w.focus();setTimeout(function(){w.print();},400);
+}
+
+// ═══════════════════════════════════════════════
+//  ATTACH HANDLERS (for inputs that need live sync)
+// ═══════════════════════════════════════════════
+function attachHandlers(){
+  // Sales live total
+  var sqty=document.getElementById('sf_qty');
+  var sprice=document.getElementById('sf_price');
+  if(sqty) sqty.addEventListener('input',function(){ saleForm.qty=this.value; var p=document.getElementById('sf_price'); if(p) saleForm.unitPrice=p.value; renderContent(); });
+  if(sprice) sprice.addEventListener('input',function(){ saleForm.unitPrice=this.value; var q=document.getElementById('sf_qty'); if(q) saleForm.qty=q.value; renderContent(); });
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+applyFixes();
+applyFixes2();
+renderTabs();
+renderContent();
+</script>
+
+<!-- Install and offline registration initialized by the final script. -->
+
+
+
+<div id="install-banner" style="display:none;position:fixed;bottom:20px;left:12px;right:12px;background:#1F2A22;color:#F2EFE2;border-radius:12px;padding:14px 16px;z-index:9999;box-shadow:0 4px 20px #0006;align-items:center;justify-content:space-between;gap:10px">
+  <div>
+    <div style="font-weight:700;font-size:14px">📲 Install as App</div>
+    <div style="font-size:11px;opacity:.75;margin-top:2px">Add to home screen for quick access</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0">
+    <button onclick="dismissInstall()" style="background:#ffffff22;border:none;color:#F2EFE2;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer">Later</button>
+    <button onclick="installApp()" style="background:#6B8F71;border:none;color:#12190F;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer">Install</button>
+  </div>
+</div>
+
+
+<script>
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(err){console.warn('Offline setup:',err);});});
+}
+var _deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();_deferredPrompt=e;
+  var b=document.getElementById('install-banner');if(b&&!localStorage.getItem('install_dismissed'))b.style.display='flex';
+});
+window.addEventListener('appinstalled',function(){
+  var b=document.getElementById('install-banner');if(b)b.style.display='none';_deferredPrompt=null;
+});
+function installApp(){
+  if(_deferredPrompt){_deferredPrompt.prompt();_deferredPrompt.userChoice.then(function(){_deferredPrompt=null;});}
+  else{alert('To install: open this app in Chrome, tap the menu (⋮), then choose “Install app” or “Add to Home screen”.');}
+}
+function dismissInstall(){var b=document.getElementById('install-banner');if(b)b.style.display='none';localStorage.setItem('install_dismissed','1');}
+if(!localStorage.getItem('install_dismissed'))setTimeout(function(){var b=document.getElementById('install-banner');if(b&&!_deferredPrompt)b.style.display='flex';},2500);
+</script>
+
+</body>
+</html>
